@@ -50,7 +50,7 @@ class WidgetProvider : AppWidgetProvider() {
             for (id in ids) {
                 val w = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
                 val v = RemoteViews(ctx.packageName, R.layout.widget)
-                v.setTextViewText(R.id.title, if (n == 0) "Noch offen" else if (w in 1..149) "$n offen" else "$n ungelesen")
+                v.setTextViewText(R.id.title, if (n == 0) (if (w in 1..149) "Offen" else "Noch offen") else if (w in 1..149) "$n offen" else "$n ungelesen")
                 v.setTextViewText(R.id.empty_text, if (ok) "Alles gelesen" else "Zugriff fehlt")
                 v.setViewVisibility(R.id.empty, if (n == 0) View.VISIBLE else View.GONE)
                 v.setViewVisibility(R.id.list, if (n == 0) View.GONE else View.VISIBLE)
@@ -75,12 +75,12 @@ class WidgetService : RemoteViewsService() {
 
 private class Rows(val ctx: Context, val id: Int) : RemoteViewsService.RemoteViewsFactory {
     private var rows = emptyList<Chat>()
-    private var narrow = false
+    private var width = 0
     override fun onCreate() {}
     override fun onDestroy() {}
     override fun onDataSetChanged() {
         rows = Store.get(ctx).chats().take(50)
-        narrow = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) in 1..219
+        width = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
     }
     override fun getCount() = rows.size
     override fun getViewTypeCount() = 2
@@ -91,10 +91,12 @@ private class Rows(val ctx: Context, val id: Int) : RemoteViewsService.RemoteVie
         val c = rows.getOrNull(i) ?: return RemoteViews(ctx.packageName, R.layout.row)
         val v = RemoteViews(ctx.packageName, if (Store.get(ctx).isLate(c)) R.layout.row_hot else R.layout.row)
         v.setTextViewText(R.id.name, if (c.count > 1) "${c.title} (${c.count})" else c.title)
+        val narrow = width in 1..219
         // Schmal bekommt der Name die ganze Zeile, die Zeit steht dann vor dem Text.
         v.setViewVisibility(R.id.time, if (narrow) View.GONE else View.VISIBLE)
         v.setTextViewText(R.id.time, since(ctx, c))
-        v.setTextViewText(R.id.text, if (narrow) "${clock(ctx, c.first)} · ${c.line}" else c.line)
+        v.setTextViewText(R.id.text, if (width in 150..219) "${clock(ctx, c.first)} · ${c.line}" else c.line)
+        v.setInt(R.id.text, "setMaxLines", if (narrow) 3 else 2)
         val go = Intent().putExtra("key", c.key).putExtra("pkg", c.pkg)
         v.setOnClickFillInIntent(R.id.bubble, go)
         v.setOnClickFillInIntent(R.id.done, Intent(go).putExtra("done", true))
