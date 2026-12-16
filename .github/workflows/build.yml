@@ -1,0 +1,49 @@
+name: APK bauen
+
+on:
+  push:
+    branches: [noch-offen]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: APK bauen
+        run: |
+          mkdir -p out
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew :app:assembleRelease :testsender:assembleRelease 2>&1 | tee out/build.txt
+          cp app/build/outputs/apk/release/app-release.apk out/
+          cp "$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" out/
+      - name: KVM freigeben
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Im Emulator testen
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: adb install -r app/build/outputs/apk/release/app-release.apk && adb install -r testsender/build/outputs/apk/release/testsender-release.apk && python3 ci/test.py
+      # Ergebnis (APK, Testbericht, Bilder) liegt auf einem eigenen Branch, der jedes Mal ersetzt wird.
+      - name: Ergebnis ablegen
+        if: always()
+        run: |
+          cd out && git init -q -b noch-offen-ergebnis && git add -A
+          git -c user.name=build -c user.email=build@localhost commit -qm "Build ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" noch-offen-ergebnis

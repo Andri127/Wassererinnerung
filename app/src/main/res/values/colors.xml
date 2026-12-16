@@ -1,0 +1,8 @@
+<resources>
+    <color name="ground">#5B3FE0</color>
+    <color name="box">#4329BD</color>
+    <color name="soft">#E3DDFF</color>
+    <color name="accent">#FFD2B5</color>
+    <color name="on_accent">#24165E</color>
+    <color name="ink">#FFFFFF</color>
+</resources>

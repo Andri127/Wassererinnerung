@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <queries><package android:name="ch.andri.nochoffen" /></queries>
+    <application android:label="Chat-Test" android:icon="@android:drawable/sym_action_chat" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".Host" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity>
+        <receiver android:name=".Cmd" android:exported="true" />
+    </application>
+</manifest>

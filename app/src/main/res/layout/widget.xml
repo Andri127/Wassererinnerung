@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_bg" android:clipToOutline="true" android:theme="@style/AppTheme">
+    <LinearLayout android:id="@+id/head" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="14dp" android:paddingBottom="8dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_chat" android:tint="@color/soft" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink"
+            android:maxLines="1" android:ellipsize="end" android:text="Noch offen" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:divider="@null" android:dividerHeight="0dp"
+            android:scrollbars="none" android:listSelector="@android:color/transparent" />
+        <LinearLayout android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center"
+                android:background="@drawable/bubble_accent" android:padding="8dp">
+                <TextView android:id="@+id/empty_text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/on_accent" android:text="Alles gelesen" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>
