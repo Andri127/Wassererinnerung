@@ -107,7 +107,7 @@ class MainActivity : Activity() {
     private fun chatRow(c: Chat): View {
         val v = layoutInflater.inflate(if (store.isLate(c)) R.layout.row_hot else R.layout.row, body, false)
         v.findViewById<TextView>(R.id.name).text = if (c.count > 1) "${c.title} (${c.count})" else c.title
-        v.findViewById<TextView>(R.id.time).text = clock(this, c.first)
+        v.findViewById<TextView>(R.id.time).text = since(this, c)
         v.findViewById<TextView>(R.id.text).apply { text = c.line; maxLines = 4 }
         v.findViewById<View>(R.id.bubble).setOnClickListener { ActionActivity.open(this, c.key, c.pkg) }
         v.findViewById<View>(R.id.done).apply {
