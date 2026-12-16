@@ -1,0 +1,21 @@
+OK   3 Chats offen, Gruppe mit 2 
+OK   erneut gepostet, nichts doppelt 
+OK   zweite Nachricht zählt dazu 
+OK   Backup nur im Verlauf, Fortschritt nirgends 
+posting:
+  Notification(channel=shell_cmd shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+OK   andere App im Verlauf, nicht offen 
+OK   Eintrag angepinnt 
+OK   im Chat gelesen: verschwindet 
+Benachrichtigungen übrig: 0
+OK   weggewischt: bleibt offen 
+OK   beantwortet: verschwindet 
+OK   Haken im Widget gefunden 
+OK   Haken im Widget hakt ab 
+OK   Abgehaktes geht nicht wieder auf 
+OK   Tipp im Widget öffnet den Chat 
+OK   und gilt danach als gelesen 
+OK   nach 30 Tagen weg, Angepinntes bleibt 
+OK   kein Absturz 
+OK   keine Internet-Berechtigung 
+Fehler: keine
